@@ -21,7 +21,7 @@ L = 1/n ||y - Xw||²
 
 ### Logistic Regression
 ```python
-# Model
+# Model (labels y ∈ {0, 1})
 P(y=1|x) = σ(w^T x)  where σ(z) = 1/(1 + e^(-z))
 
 # Cross-entropy loss
@@ -33,7 +33,7 @@ L = -1/n Σ[y log(σ(w^T x)) + (1-y) log(1-σ(w^T x))]
 
 ### SVM
 ```python
-# Objective
+# Objective (labels y_i ∈ {-1, +1})
 min 1/2||w||² + C Σ max(0, 1 - y_i(w^T x_i + b))
 
 # Kernels
@@ -163,6 +163,8 @@ Loss = MSE + λ₁||w||₁ + λ₂||w||²
 # Dropout (Neural nets)
 During training: Randomly set activations to 0 with prob p
 During test: Scale activations by (1-p)
+("inverted dropout" instead divides by (1-p) during training and leaves test unchanged;
+ PyTorch's nn.Dropout does this)
 ```
 
 ## Evaluation Metrics
@@ -202,10 +204,12 @@ w ← w - α∇L_batch(w)
 v ← βv - α∇L
 w ← w + v
 
-# Adam
+# Adam (t = step count, starting at 1)
 m ← β₁m + (1-β₁)∇L
 v ← β₂v + (1-β₂)(∇L)²
-w ← w - α m/(√v + ε)
+m̂ = m / (1 - β₁^t)     # bias correction
+v̂ = v / (1 - β₂^t)
+w ← w - α m̂/(√v̂ + ε)
 ```
 
 ### Learning Rate Schedules

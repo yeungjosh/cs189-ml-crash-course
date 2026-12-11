@@ -182,7 +182,7 @@ print(f"\nTest Accuracy: {accuracy:.2%}")
 ```
 
 **Error terms** (δ):
-```python
+```text
 # Output layer (softmax + cross-entropy)
 δ^(L) = a^(L) - y
 

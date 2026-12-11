@@ -23,7 +23,7 @@ Reinforcement: Learn from rewards/penalties
 ```
 
 **ML Pipeline**:
-```python
+```text
 1. Collect data
 2. Split into train/validation/test
 3. Choose model (hypothesis class)

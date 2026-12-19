@@ -91,7 +91,7 @@ This crash course assumes junior SWE knowledge: data structures, algorithms, Pyt
 ## Daily Practice (30-60 min)
 
 ### Week 1-2: Foundations
-```python
+```text
 # Day 1-3: Linear algebra
 - Matrix operations in NumPy
 - Eigendecomposition
@@ -109,7 +109,7 @@ This crash course assumes junior SWE knowledge: data structures, algorithms, Pyt
 ```
 
 ### Week 3-4: Classification
-```python
+```text
 # Day 15-21: Logistic regression
 - From scratch implementation
 - Gradient descent training
@@ -122,7 +122,7 @@ This crash course assumes junior SWE knowledge: data structures, algorithms, Pyt
 ```
 
 ### Week 5-6: Neural Networks
-```python
+```text
 # Day 29-35: Feedforward networks
 - Implement forward pass
 - Backpropagation derivation

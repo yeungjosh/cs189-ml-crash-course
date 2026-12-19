@@ -2,7 +2,7 @@
 
 ## Linear Regression
 
-```python
+```text
 # Ordinary Least Squares
 w = (X^T X)^(-1) X^T y
 
@@ -20,7 +20,7 @@ L = 1/n ||y - Xw||²
 ## Classification
 
 ### Logistic Regression
-```python
+```text
 # Model (labels y ∈ {0, 1})
 P(y=1|x) = σ(w^T x)  where σ(z) = 1/(1 + e^(-z))
 
@@ -32,7 +32,7 @@ L = -1/n Σ[y log(σ(w^T x)) + (1-y) log(1-σ(w^T x))]
 ```
 
 ### SVM
-```python
+```text
 # Objective (labels y_i ∈ {-1, +1})
 min 1/2||w||² + C Σ max(0, 1 - y_i(w^T x_i + b))
 
@@ -43,7 +43,7 @@ RBF: K(x, x') = exp(-γ||x - x'||²)
 ```
 
 ### Softmax (Multi-class)
-```python
+```text
 # Probabilities
 P(y=k|x) = exp(w_k^T x) / Σ_j exp(w_j^T x)
 
@@ -54,7 +54,7 @@ L = -1/n ΣΣ 1{y_i=k} log P(y=k|x_i)
 ## Neural Networks
 
 ### Forward Pass
-```python
+```text
 # Layer l
 z^(l) = W^(l) a^(l-1) + b^(l)
 a^(l) = σ(z^(l))
@@ -66,7 +66,7 @@ Tanh: (e^z - e^(-z))/(e^z + e^(-z))
 ```
 
 ### Backpropagation
-```python
+```text
 # Output layer
 δ^(L) = ∇_a L ⊙ σ'(z^(L))
 
@@ -84,7 +84,7 @@ W ← W - α∇_W L
 ## Unsupervised Learning
 
 ### K-means
-```python
+```text
 # Algorithm
 1. Initialize K centroids
 2. Assign points to nearest centroid
@@ -96,7 +96,7 @@ min Σ_k Σ_{x∈C_k} ||x - μ_k||²
 ```
 
 ### PCA
-```python
+```text
 # Steps
 1. Center data: X_centered = X - mean(X)
 2. Compute covariance: Σ = X^T X / n
@@ -110,7 +110,7 @@ min Σ_k Σ_{x∈C_k} ||x - μ_k||²
 ## Key Formulas
 
 ### Matrix Calculus
-```python
+```text
 # Scalar by vector
 ∂(a^T x)/∂x = a
 ∂(x^T A x)/∂x = (A + A^T)x
@@ -124,7 +124,7 @@ min Σ_k Σ_{x∈C_k} ||x - μ_k||²
 ```
 
 ### Probability
-```python
+```text
 # Bayes' Rule
 P(A|B) = P(B|A)P(A) / P(B)
 
@@ -150,7 +150,7 @@ Low capacity → High bias, low variance (underfit)
 
 ## Regularization
 
-```python
+```text
 # L2 (Ridge)
 Loss = MSE + λ||w||²
 
@@ -170,14 +170,14 @@ During test: Scale activations by (1-p)
 ## Evaluation Metrics
 
 ### Regression
-```python
+```text
 MSE = 1/n Σ(y_i - ŷ_i)²
 MAE = 1/n Σ|y_i - ŷ_i|
 R² = 1 - SS_res/SS_tot
 ```
 
 ### Classification
-```python
+```text
 Accuracy = (TP + TN) / (TP + TN + FP + FN)
 Precision = TP / (TP + FP)
 Recall = TP / (TP + FN)
@@ -190,7 +190,7 @@ Accuracy = 1/n Σ 1{y_i = ŷ_i}
 ## Optimization
 
 ### Gradient Descent Variants
-```python
+```text
 # Batch GD
 w ← w - α∇L(w)
 
@@ -213,7 +213,7 @@ w ← w - α m̂/(√v̂ + ε)
 ```
 
 ### Learning Rate Schedules
-```python
+```text
 # Step decay
 α_t = α_0 × γ^(t/k)
 
@@ -315,7 +315,7 @@ np.clip(x, min, max)
 
 ## Decision Tree Metrics
 
-```python
+```text
 # Entropy
 H(Y) = -Σ p(y) log₂ p(y)
 
@@ -328,7 +328,7 @@ Gini = 1 - Σ p_i²
 
 ## Dimensionality Reduction
 
-```python
+```text
 # PCA: Maximize variance
 Keep top k eigenvectors of covariance matrix
 
@@ -341,7 +341,7 @@ Good for visualization, not feature extraction
 
 ## Ensemble Methods
 
-```python
+```text
 # Bagging: Bootstrap + Aggregate
 Train on random subsets, average predictions
 Example: Random Forest
@@ -356,7 +356,7 @@ Train meta-model on base model predictions
 
 ## Important Inequalities
 
-```python
+```text
 # Jensen's Inequality (convex f)
 f(E[X]) ≤ E[f(X)]
 
@@ -369,7 +369,7 @@ f(E[X]) ≤ E[f(X)]
 
 ## Activation Functions
 
-```python
+```text
 # ReLU
 f(x) = max(0, x)
 f'(x) = 1{x > 0}
@@ -388,7 +388,7 @@ f(x)_i = e^(x_i) / Σ e^(x_j)
 
 ## Normalization Techniques
 
-```python
+```text
 # Standardization (Z-score)
 x' = (x - μ) / σ
 
@@ -401,7 +401,7 @@ x' = γ(x - μ_batch)/σ_batch + β
 
 ## Hyperparameter Tuning
 
-```python
+```text
 # Common hyperparameters
 Learning rate α
 Regularization λ

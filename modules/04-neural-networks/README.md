@@ -154,7 +154,7 @@ X = digits.data / 16.0  # Normalize
 y = digits.target
 
 # One-hot encode labels
-encoder = OneHotEncoder(sparse=False)
+encoder = OneHotEncoder(sparse_output=False)  # needs scikit-learn >= 1.2 (older: sparse=False)
 y_onehot = encoder.fit_transform(y.reshape(-1, 1))
 
 # Split
